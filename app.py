@@ -1,4 +1,8 @@
 import flet as ft
+from views.auth_views import LoginView
+from views.auth_views import RegisterView
+from views.main_views import FinanceTRackerApp
+from database import DstabaseManager
 def main(page: ft.Page):
     page.title = "Финансовый трекер"
     page.vertical_alignment = ft.MainAxisAlignment.CENTER
@@ -6,13 +10,31 @@ def main(page: ft.Page):
     page.window_height = 800
     page.update()
 
-    def button_clicked(e):
-        counter.value = str(int(counter.value) + 1)
+    db = DstabaseManager(
+        host = "localhost",
+        user = "root",
+        password = "123456",
+        database = "flet_projects"
+    )
+
+    def route_change(route):
+        page.views.clear()
+        user_id = page.session.get("user_id")
+
+        if page.route == '/login':
+            page.views.append(LoginView(page, db))
+        elif page.route == '/register':
+            page.views.append(RegisterView(page, db))
+        else:
+            if not user_id:
+                page.go("/login")
+            else:
+                user = {"id": user_id, "username": page.session.get("username")}
+                app = FinanceTRackerApp(page, user, db)
+                page.views.append(app.build())
         page.update()
 
-    counter = ft.Text("0", text_align=ft.TextAlign.CENTER, style=ft.TextThemeStyle.DISPLAY_LARGE)
-    page.add(
-        ft.ElevatedButton("Counter", on_click=button_clicked),
-        counter,
-    )
+    page.on_route_change = route_change
+    page.go(page.route)
+
 ft.app(main)
