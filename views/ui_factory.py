@@ -2,6 +2,7 @@ from operator import add
 import re
 from tkinter import VERTICAL
 from typing import Text
+from unicodedata import category
 import flet as ft
 
 
@@ -101,6 +102,20 @@ class UIFactory:
             ], alignment=ft.MainAxisAlignment.SPACE_BETWEEN, vertical_alignment=ft.CrossAxisAlignment.CENTER),
             controls['operation_list']
         ], scroll=ft.ScrollMode.AUTO)
+
+        category_content = ft.Column([
+            ft.Text('Категории', size=20, weight=ft.FontWeight.BOLD),
+            ft.Divider(),
+            ft.Row([controls['category_input'], ft.ElevatedButton('Добавить категорию', style=ft.ButtonStyle(
+                shape=ft.RoundedRectangleBorder(radius=10),
+                padding=ft.padding.symmetric(horizontal=30, vertical=15),
+                text_style=ft.TextStyle(
+                    size=20, weight=ft.FontWeight.W_700, letter_spacing=2)
+                ))
+                    ])
+                                    ], scroll=ft.ScrollMode.AUTO)
+
         return {
-            0:income_expense_content
+            0:income_expense_content,
+            1:category_content
         }

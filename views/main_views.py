@@ -65,7 +65,7 @@ class FinanceTRackerApp:
             ),
             ft.ListTile(
             leading=ft.Icon(ft.Icons.PIE_CHART_OUTLINE),
-            title=ft.Text("Аналитиика категорий")
+            title=ft.Text("Категории"), on_click=lambda e: self.set_content(1, e)
             ),
             ft.ListTile(
             leading=ft.Icon(ft.Icons.INSERT_CHART),
