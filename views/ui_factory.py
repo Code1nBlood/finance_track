@@ -1,6 +1,5 @@
 from operator import add
 import re
-from tkinter import VERTICAL
 from typing import Text
 from unicodedata import category
 import flet as ft
@@ -43,7 +42,7 @@ class UIFactory:
             alignment=ft.alignment.center, expand=True, visible=False
         )
         # -----Кнопки----
-        controls['theme_button']=ft.IconButton(icon=ft.Icons.DARK_MODE, icon_color="#009add")
+        controls['theme_button']=ft.IconButton(icon=ft.Icons.DARK_MODE, on_click=self.logic.toogle_theme, icon_color="#009add")
         controls['data_filter_buttons'] = ft.SegmentedButton(
             selected={"all"},
             segments=[
@@ -114,8 +113,29 @@ class UIFactory:
                 ))
                     ])
                                     ], scroll=ft.ScrollMode.AUTO)
+        
+        analytics_content = ft.Column([
+            ft.Row(
+                [
+                    ft.Text('Ключевые показатели', size=20, weight=ft.FontWeight.BOLD),
+                    controls['analytics_period_label']
+                ],
+                alignment=ft.MainAxisAlignment.SPACE_BETWEEN
+                    ), 
+                    ft.Divider(),
+                    ft.Row(
+                        [
+                            ft.Card(content=ft.Container(content=ft.Column([
+                                ft.ListTile(leading=ft.Icon(ft.Icons.ARROW_UPWARD, color=ft.Colors.GREEN), title=ft.Text('Общий доход')),
+                                ft.Row([controls['analytics_total_income']], alignment=ft.MainAxisAlignment.END)
+                            ]), width=250, padding=10))
+                        ]
+                    )  
+                ]
+            )
 
         return {
             0:income_expense_content,
-            1:category_content
+            1:category_content,
+            2:analytics_content
         }

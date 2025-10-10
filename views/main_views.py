@@ -26,6 +26,19 @@ class FinanceTRackerApp:
         self.selected_receipt_path = None
         self.file_picker_context = 'add'
         self._init_controls()
+
+    def toogle_theme(self, e):
+        if self.page.theme_mode == 'dark':
+            self.page.theme_mode = 'light'
+            self.controls['theme_button'].icon = ft.Icons.DARK_MODE
+            self.controls['content_area'].bgcolor = '#F5F5F5'
+            self.controls['header'].bgcolor = '#F5F5F5'
+        else:
+            self.page.theme_mode = 'dark'
+            self.controls['theme_button'].icon = ft.Icons.LIGHT_MODE
+            self.controls['content_area'].bgcolor = '#1e1e1e'
+            self.controls['header'].bgcolor = '#1e1e1e'
+        self.page.update()
     
     def _get_controls(self, name):
         return self.controls[name]
@@ -69,7 +82,7 @@ class FinanceTRackerApp:
             ),
             ft.ListTile(
             leading=ft.Icon(ft.Icons.INSERT_CHART),
-            title=ft.Text("Графики")
+            title=ft.Text("Аналитиика доходов и расходов"), on_click=lambda e: self.set_content(2, e)
             ),
             ft.ListTile(
             leading=ft.Icon(ft.Icons.SAVINGS),
